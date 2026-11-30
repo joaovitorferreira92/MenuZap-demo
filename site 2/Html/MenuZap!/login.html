@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - MenuZap</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            color: #f9d342;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .container {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .login-box {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-box h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .login-box h1 span {
+            color: #f9d342;
+        }
+
+        .subtitulo {
+            color: #999;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 15px;
+            background: #111;
+            border: 1px solid #444;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .campo input:focus {
+            border-color: #f9d342;
+        }
+
+        .opcoes {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .opcoes a {
+            color: #f9d342;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #f9d342;
+            color: #111;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #e7c02e;
+            transform: translateY(-2px);
+        }
+
+        .cadastro {
+            text-align: center;
+            margin-top: 25px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .cadastro a {
+            color: #f9d342;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .mensagem {
+            display: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #421e1e;
+            color: #ffb3b3;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            background: #173a25;
+            color: #a9f0bd;
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">MenuZap.</a>
+    </header>
+
+    <main class="container">
+
+        <section class="login-box">
+
+            <h1>Bem-vindo ao <span>MenuZap.</span></h1>
+
+            <p class="subtitulo">
+                Entre na sua conta para administrar seu estabelecimento.
+            </p>
+
+            <div id="mensagem" class="mensagem"></div>
+
+            <form id="formLogin">
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="opcoes">
+                    <a href="#" id="esqueciSenha">
+                        Esqueci minha senha
+                    </a>
+                </div>
+
+                <button type="submit">
+                    Entrar na minha conta
+                </button>
+
+            </form>
+
+            <div class="cadastro">
+                Ainda não tem uma conta?
+                <a href="contratar.html">Contratar MenuZap</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const formLogin = document.getElementById("formLogin");
+        const mensagem = document.getElementById("mensagem");
+
+        formLogin.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            mensagem.className = "mensagem";
+            mensagem.textContent = "";
+
+            mostrarMensagem(
+                "A página está pronta! Agora precisamos conectar o login ao servidor para validar seu e-mail e sua senha com segurança.",
+                "sucesso"
+            );
+
+        });
+
+        document.getElementById("esqueciSenha")
+            .addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                mostrarMensagem(
+                    "A recuperação de senha será implementada na próxima etapa.",
+                    "erro"
+                );
+
+            });
+
+        function mostrarMensagem(texto, tipo) {
+
+            mensagem.textContent = texto;
+            mensagem.className = "mensagem " + tipo;
+
+        }
+    </script>
+
+</body>
+
+</html>

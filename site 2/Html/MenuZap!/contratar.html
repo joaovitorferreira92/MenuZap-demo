@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contratar MenuZap</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            color: #f9d342;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 45px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .informacoes {
+            padding: 25px 10px;
+        }
+
+        .informacoes h1 {
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .informacoes h1 span {
+            color: #f9d342;
+        }
+
+        .informacoes p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .vantagem {
+            margin: 18px 0;
+            color: #ddd;
+        }
+
+        .vantagem span {
+            color: #f9d342;
+            margin-right: 8px;
+        }
+
+        .plano {
+            background: #1c1c1c;
+            border: 1px solid #393939;
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .plano h3 {
+            color: #f9d342;
+            margin-bottom: 12px;
+        }
+
+        .preco {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .preco small {
+            font-size: 15px;
+            color: #aaa;
+            font-weight: normal;
+        }
+
+        .formulario {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .formulario h2 {
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .campo {
+            margin-bottom: 17px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 7px;
+            border: 1px solid #444;
+            background: #111;
+            color: #fff;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .campo input:focus {
+            border-color: #f9d342;
+        }
+
+        .termos {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 20px 0;
+        }
+
+        .termos input {
+            margin-top: 3px;
+        }
+
+        .termos a {
+            color: #f9d342;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #f9d342;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #e7c02e;
+            transform: translateY(-2px);
+        }
+
+        .aviso {
+            color: #888;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 17px;
+            line-height: 1.5;
+        }
+
+        .mensagem {
+            display: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #421e1e;
+            color: #ffb3b3;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            background: #173a25;
+            color: #a9f0bd;
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 25px auto;
+            }
+
+            .informacoes {
+                padding: 10px 0;
+            }
+
+            .informacoes h1 {
+                font-size: 29px;
+            }
+
+            .formulario {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">MenuZap.</a>
+    </header>
+
+    <main class="container">
+
+        <section class="informacoes">
+
+            <h1>Comece a vender mais com o <span>MenuZap.</span></h1>
+
+            <p>
+                Crie sua conta, personalize seu cardápio digital
+                e receba pedidos dos seus clientes diretamente
+                pelo seu negócio.
+            </p>
+
+            <div class="vantagem">
+                <span>✓</span> Cardápio digital personalizado
+            </div>
+
+            <div class="vantagem">
+                <span>✓</span> Cadastro de produtos e categorias
+            </div>
+
+            <div class="vantagem">
+                <span>✓</span> Recebimento de pedidos
+            </div>
+
+            <div class="vantagem">
+                <span>✓</span> Painel administrativo
+            </div>
+
+            <div class="plano">
+
+                <h3>PLANO MENSAL</h3>
+
+                <div class="preco">
+                    R$ 39,90 <small>/ mês</small>
+                </div>
+
+                <p style="margin-top: 12px; margin-bottom: 0;">
+                    Acesso ao sistema mediante assinatura ativa.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="formulario">
+
+            <h2>Crie sua conta</h2>
+
+            <p class="subtitulo">
+                Preencha os dados para começar sua contratação.
+            </p>
+
+            <div id="mensagem" class="mensagem"></div>
+
+            <form id="formCadastro">
+
+                <div class="campo">
+                    <label for="nome">Nome do responsável</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Seu nome completo"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="loja">Nome do estabelecimento</label>
+                    <input
+                        type="text"
+                        id="loja"
+                        name="loja"
+                        placeholder="Ex: Lanchonete do João"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input
+                        type="tel"
+                        id="whatsapp"
+                        name="whatsapp"
+                        placeholder="(62) 99999-9999"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Crie uma senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Mínimo de 8 caracteres"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmarSenha">Confirme sua senha</label>
+                    <input
+                        type="password"
+                        id="confirmarSenha"
+                        name="confirmarSenha"
+                        placeholder="Digite a senha novamente"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <label class="termos">
+                    <input type="checkbox" id="aceite" required>
+
+                    <span>
+                        Li e aceito os
+                        <a href="#">termos de uso</a>
+                        e a política de privacidade do MenuZap.
+                    </span>
+                </label>
+
+                <button type="submit">
+                    Continuar para pagamento
+                </button>
+
+                <p class="aviso">
+                    Você será direcionado para a etapa de pagamento.
+                    Sua conta só será ativada após a confirmação
+                    do pagamento.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script>
+        const formulario = document.getElementById("formCadastro");
+        const mensagem = document.getElementById("mensagem");
+
+        formulario.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+            mensagem.className = "mensagem";
+            mensagem.textContent = "";
+
+            if (senha.length < 8) {
+                mostrarMensagem(
+                    "A senha precisa ter pelo menos 8 caracteres.",
+                    "erro"
+                );
+                return;
+            }
+
+            if (senha !== confirmarSenha) {
+                mostrarMensagem(
+                    "As senhas não são iguais. Confira e tente novamente.",
+                    "erro"
+                );
+                return;
+            }
+
+            mostrarMensagem(
+                "Os dados foram validados! A próxima etapa será conectar este cadastro ao servidor e ao pagamento do Mercado Pago.",
+                "sucesso"
+            );
+
+        });
+
+        function mostrarMensagem(texto, tipo) {
+            mensagem.textContent = texto;
+            mensagem.className = "mensagem " + tipo;
+        }
+    </script>
+
+</body>
+</html>
