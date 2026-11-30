@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111;
+    color: #d9ff00;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+    margin: 0;
+}
+
+header {
+    text-align: left;
+    padding: 10px 20px;
+    border-bottom: 2px solid #c1f506;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #d9ff00;
+    font-size: 24px;
+}
+
+header p {
+    color: white;
+    font-size: 14px;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #d9ff00;
+}
+
+.caixa-cadastro,
+.Procura {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    color: white;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+label {
+    display:block;
+    text-align: left;
+    margin: 15px 0 6px;
+    color: #d9ff00;
+}
+
+input {
+    display:block;
+    width: 100%;
+    max-width: 500px;
+    background-color: #2b2b2b;
+    color:white;
+    border: 1px solid #444;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 0 0 12px; 
+}
+
+input:focus {
+    outline: 2px solid #d9ff00;
+}
+
+button,
+input[type="submit"] {
+    background-color: #d9ff00;
+    color: #111;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background-color: #c1f506;
+}
+
+#resultado {
+    margin-top: 15px;
+    color: #d9ff00;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    .caixa-cadastro,
+    .Procura {
+        padding: 15px;
+    }
+
+    input {
+        width: 100%;
+        margin: 6px 0 12px;
+    }
+
+    label {
+        display: block;
+        text-align: left;
+    }
+
+    button,
+    input[type="submit"] {
+        width: 100%;
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Custom - Sistema para Oficinas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CAR CUSTOM</div>
+    <nav class="menu">
+        <ul>
+            <li><a href="#" id="link-inicio" class="ativo" onclick="mostrar('inicio')">Início</a></li>
+            <li><a href="#" id="link-sobre" onclick="mostrar('sobre')">Sobre</a></li>
+            <li><a href="#" id="link-suporte" onclick="mostrar('suporte')">Suporte</a></li>
+            <li><a href="#" id="link-teste" onclick="mostrar('teste')">Teste Grátis</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="inicio">
+    <h1>Bem-vindo à Car Custom</h1>
+    <p>O melhor sistema para sua oficina mecânica!</p>
+    <p class="destaque">O sistema completo que faltava dentro da sua oficina.</p>
+    <a href="https://wa.me/556186545872?text=Olá! Gostaria de saber mais sobre o sistema Car Custom." target="_blank" class="botao">Fale conosco pelo WhatsApp</a>
+</section>
+<div class="separacao"></div>
+
+<section id="sobre">
+    <h2>Sobre a Car Custom</h2>
+    <p>A Car Custom é um projeto voltado para o desenvolvimento de soluções para oficinas, buscando facilitar  a organização e o gerenciamento do dia  a dia da sua oficina.<br>
+        <div class="conteudo">
+        <div class="coluna-esquerda">
+    <h2><i>Nosso sistema oferece uma solução completa e eficiente para o gerenciamento da sua oficina mecânica.</i></h2>
+    <p>✓Cadastro de clientes:</p>
+    <p>✓Cadastro de veiculos:</p>
+    <p>✓Ordens de serviço:</p>
+    <p>✓Busca o veiculos cadastrados pela placa
+     ou pelo nome do cliente:</p>
+    <p>✓Controle de estoque:</p>
+    <p>✓Laudo do veiculo:</p>
+    <p>✓Controle de pagamentos:</p>
+    <p>✓Controle de servicos realizados:</p>
+        </div>
+  <div class="coluna-direita">
+      <h2> Como é sem o sistema da car custom:</h2>
+ <p>✗ Informações de veículos inacessíveis;</p>
+<p>✗ Problemas com o registro manual de placas;</p>
+<p>✗ Agendamentos confusos e propensos a conflitos;</p>
+<p>✗ Dificuldade no acompanhamento das comissões dos mecânicos;</p>
+<p>✗ Check-lists de entrada de veículos inexistentes;</p>
+<p>✗ Controle de estoque ineficiente, levando a faltas ou excessos;</p>
+<p>✗ Falta de laudos detalhados de entrada e saída de veículos;</p>
+<p>✗ Histórico incompleto dos serviços realizados nos veículos.</p>
+        </div>
+    </div>
+</section>
+<div class="separacao"></div>
+<section id="suporte">
+    <h2><i>Suporte</i></h2>
+    <p>Estamos aqui para esta ajudando voçes com qualquer duvidas, Se você tiver alguma dúvida ou precisar de assistência, não hesite em nos contatar.</p>
+    <p>Você pode nos contatar através do WhatsApp ou pelo e-mail, nosa equipe esta pronta para ajudar em qualquer momento para esta tirando as duvidas do nosos crientes.</p>
+    <button class="botao">Entrar em contato</button>
+    </section>
+    <div class="sepacao"></div>
+</div>
+</section>
+<section id="teste">
+    <h2>Teste Grátis</h2>
+    <p>Faça um teste gratuito do sistema Car Custom por 7 dias sem compromisso.</p>
+    <br>
+    <form onsubmit="enviarWhatsapp(event)">
+        <label>Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required>
+        <br><br>
+        <label>E-mail:</label>
+        <input type="email" id="email" placeholder="Seu e-mail" required>
+        <br><br>
+        <label>Celular:</label>
+        <input type="tel" id="celular" placeholder="Seu celular" required>
+        <br><br>
+        <button type="submit" class="botao">Quero meu teste grátis</button>
+    </form>
+</section>
+
+<script>
+    function mostrar(secao) {
+        document.getElementById("inicio").style.display = "none";
+        document.getElementById("sobre").style.display = "none";
+        document.getElementById("suporte").style.display = "none";
+        document.getElementById("teste").style.display = "none";
+        document.getElementById(secao).style.display = "block";
+        document.querySelectorAll('.menu a').forEach(a => a.classList.remove('ativo'));
+        document.getElementById('link-' + secao).classList.add('ativo');
+    }
+
+    function enviarWhatsapp(event) {
+        event.preventDefault();
+        let nome = document.getElementById("nome").value;
+        let email = document.getElementById("email").value;
+        let celular = document.getElementById("celular").value;
+
+        let mensagem = "Olá! Quero fazer o teste grátis por 7 dias.%0A%0A" +
+            "Nome: " + nome + "%0A" +
+            "Email: " + email + "%0A" +
+            "Celular: " + celular;
+        
+        let numero = "5561986545872";
+        let link = "https://wa.me/" + numero + "?text=" + mensagem;
+        window.open(link, "_blank");
+    }
+</script>
+
+</body>
+</html>

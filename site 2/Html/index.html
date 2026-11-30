@@ -1,0 +1,1291 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenuZap — Cardápio digital</title>
+<meta name="description" content="Cardápio digital para restaurantes, pizzarias e lanchonetes.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--ink:#000;
+--ink2:#0e0e0e;
+--ink3:#1b1b1b;
+--line:#2a2a2a;
+--y:#F7FF1A;
+--txt:#f4f4ee;
+--mute:#a8a8a0;
+--display:'Anton','Impact',sans-serif;
+--body:'DM Sans',Arial,sans-serif;
+}
+
+* {
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html {
+scroll-behavior:smooth;
+scroll-padding-top:80px;
+}
+
+body {
+background:var(--ink);
+color:var(--txt);
+font-family:var(--body);
+line-height:1.55;
+overflow-x:hidden;
+}
+
+a {
+color:inherit;
+text-decoration:none;
+}
+
+.wrap {
+max-width:1160px;
+margin:auto;
+padding:0 22px;
+}
+
+h1,h2,h3 {
+font-family:var(--display);
+font-weight:400;
+text-transform:uppercase;
+line-height:.98;
+}
+
+h2 {
+font-size:clamp(2.2rem,5vw,3.8rem);
+}
+
+.y {
+color:var(--y);
+}
+
+.btn {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:16px 28px;
+border-radius:999px;
+font-weight:700;
+font-size:1rem;
+border:2px solid var(--y);
+cursor:pointer;
+transition:.2s;
+}
+
+.btn-y {
+background:var(--y);
+color:#000;
+}
+
+.btn-y:hover {
+transform:translateY(-3px);
+box-shadow:0 10px 40px -8px var(--y);
+}
+
+.btn-o {
+background:transparent;
+color:var(--y);
+}
+
+.btn-o:hover {
+background:var(--y);
+color:#000;
+}
+
+/* ABERTURA */
+
+#intro {
+position:fixed;
+inset:0;
+z-index:999;
+background:#000;
+display:grid;
+place-items:center;
+overflow:hidden;
+animation:introOut .7s 2.3s forwards;
+}
+
+#intro .sweep {
+position:absolute;
+inset:0;
+background:var(--y);
+transform:translateX(-101%);
+animation:sweep 1.1s .9s forwards;
+}
+
+#intro .logo {
+position:relative;
+font-family:var(--display);
+font-size:clamp(3.4rem,14vw,9rem);
+color:var(--y);
+display:flex;
+}
+
+#intro .logo span {
+display:inline-block;
+transform:translateY(110%);
+opacity:0;
+animation:pop .6s forwards;
+}
+
+#intro .tag {
+position:absolute;
+bottom:14%;
+font-weight:700;
+letter-spacing:.3em;
+font-size:.8rem;
+color:#000;
+opacity:0;
+animation:fadeIn .4s 1.5s forwards;
+}
+
+@keyframes pop {
+to {transform:none;opacity:1}
+}
+
+@keyframes sweep {
+to {transform:translateX(0)}
+}
+
+@keyframes fadeIn {
+to {opacity:1}
+}
+
+@keyframes introOut {
+to {transform:translateY(-100%)}
+}
+
+/* MENU */
+
+nav {
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:50;
+background:rgba(0,0,0,.88);
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line);
+}
+
+nav .wrap {
+display:flex;
+align-items:center;
+justify-content:space-between;
+height:70px;
+}
+
+.brand {
+font-family:var(--display);
+font-size:1.7rem;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.brand i {
+width:12px;
+height:12px;
+border-radius:50%;
+background:var(--y);
+box-shadow:0 0 14px var(--y);
+}
+
+.links {
+display:flex;
+gap:22px;
+font-size:.9rem;
+color:var(--mute);
+}
+
+.links a:hover {
+color:var(--y);
+}
+
+nav .btn {
+padding:10px 18px;
+font-size:.85rem;
+}
+
+@media(max-width:820px) {
+.links {display:none}
+}
+
+/* INÍCIO */
+
+.hero {
+padding:130px 0 90px;
+background:radial-gradient(60% 60% at 80% 30%,rgba(247,255,26,.16),transparent 70%),#000;
+}
+
+.hero .wrap {
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:40px;
+align-items:center;
+}
+
+.hero h1 {
+font-size:clamp(3rem,8.4vw,6.4rem);
+margin-bottom:24px;
+}
+
+.hero h1 .hl {
+background:var(--y);
+color:#000;
+padding:0 .12em;
+display:inline-block;
+transform:rotate(-1.5deg);
+}
+
+.hero p.lead {
+font-size:1.2rem;
+color:var(--mute);
+max-width:520px;
+margin-bottom:34px;
+}
+
+.hero p.lead b {
+color:var(--txt);
+}
+
+.cta-row {
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+}
+
+.trust {
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+margin-top:34px;
+color:var(--mute);
+font-size:.92rem;
+}
+
+.trust span::before {
+content:"✓ ";
+color:var(--y);
+}
+
+@media(max-width:900px) {
+.hero .wrap {grid-template-columns:1fr}
+.hero {padding-top:110px}
+}
+
+/* CELULAR DEMONSTRATIVO */
+
+.stage {
+position:relative;
+display:grid;
+place-items:center;
+min-height:560px;
+}
+
+.phone {
+width:290px;
+height:560px;
+background:#0a0a0a;
+border:3px solid #333;
+border-radius:44px;
+padding:12px;
+box-shadow:0 30px 80px -20px rgba(247,255,26,.45);
+animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+50% {transform:translateY(-12px)}
+}
+
+.screen {
+height:100%;
+background:#111;
+border-radius:32px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+}
+
+.s-head {
+padding:42px 16px 12px;
+background:var(--y);
+color:#000;
+}
+
+.s-head small {
+font-size:.68rem;
+}
+
+.s-head strong {
+display:block;
+font-family:var(--display);
+font-size:1.5rem;
+}
+
+.tabs {
+display:flex;
+gap:6px;
+padding:10px 12px;
+}
+
+.tab {
+flex:1;
+font-size:.66rem;
+text-align:center;
+padding:7px 4px;
+border-radius:99px;
+background:var(--ink3);
+color:var(--mute);
+}
+
+.tab.on {
+background:var(--y);
+color:#000;
+}
+
+.items {
+flex:1;
+padding:8px 12px;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.it {
+display:flex;
+align-items:center;
+gap:10px;
+background:var(--ink3);
+border-radius:14px;
+padding:9px;
+}
+
+.it .th {
+width:46px;
+height:46px;
+border-radius:12px;
+background:#333;
+display:grid;
+place-items:center;
+font-size:1.4rem;
+}
+
+.it .nm {
+flex:1;
+font-size:.8rem;
+font-weight:700;
+}
+
+.it .nm em {
+display:block;
+font-style:normal;
+color:var(--y);
+}
+
+.it .add {
+width:26px;
+height:26px;
+border-radius:50%;
+background:var(--y);
+color:#000;
+display:grid;
+place-items:center;
+}
+
+.cart {
+margin:8px 12px 14px;
+background:var(--y);
+color:#000;
+border-radius:16px;
+padding:12px;
+display:flex;
+justify-content:space-between;
+font-weight:700;
+font-size:.82rem;
+}
+
+@media(max-width:520px) {
+.stage {min-height:600px}
+}
+
+/* FAIXA */
+
+.marq {
+background:var(--y);
+color:#000;
+overflow:hidden;
+transform:rotate(-1deg);
+margin:-14px -20px 0;
+}
+
+.marq div {
+display:flex;
+width:max-content;
+animation:marq 24s linear infinite;
+font-family:var(--display);
+font-size:1.7rem;
+padding:12px 0;
+}
+
+.marq span {
+padding:0 28px;
+white-space:nowrap;
+}
+
+@keyframes marq {
+to {transform:translateX(-50%)}
+}
+
+/* SEÇÕES */
+
+section {
+padding:100px 0;
+}
+
+.head {
+max-width:640px;
+margin-bottom:54px;
+}
+
+.head p {
+color:var(--mute);
+margin-top:16px;
+font-size:1.1rem;
+}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+@media(max-width:900px) {
+.grid {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:600px) {
+.grid {grid-template-columns:1fr}
+}
+
+.card {
+background:var(--ink2);
+border:1px solid var(--line);
+border-radius:22px;
+padding:30px;
+transition:.25s;
+}
+
+.card:hover {
+border-color:var(--y);
+transform:translateY(-4px);
+}
+
+.card .ic {
+width:52px;
+height:52px;
+border-radius:14px;
+background:var(--y);
+color:#000;
+display:grid;
+place-items:center;
+font-size:1.5rem;
+margin-bottom:20px;
+}
+
+.card h3 {
+font-size:1.5rem;
+margin-bottom:10px;
+}
+
+.card p {
+color:var(--mute);
+}
+
+/* TIPOS DE NEGÓCIO */
+
+.niches {
+background:var(--ink2);
+border-block:1px solid var(--line);
+}
+
+.ngrid {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+border:1px solid var(--line);
+border-radius:22px;
+overflow:hidden;
+}
+
+@media(max-width:900px) {
+.ngrid {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:520px) {
+.ngrid {grid-template-columns:1fr}
+}
+
+.n {
+padding:34px 26px;
+background:#000;
+}
+
+.n:hover {
+background:var(--y);
+color:#000;
+}
+
+.n .e {
+font-size:2.6rem;
+display:block;
+margin-bottom:14px;
+}
+
+.n h3 {
+font-size:1.6rem;
+margin-bottom:8px;
+}
+
+.n p {
+color:var(--mute);
+}
+
+/* COMO FUNCIONA */
+
+.steps {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+counter-reset:s;
+}
+
+@media(max-width:800px) {
+.steps {grid-template-columns:1fr}
+}
+
+.step {
+padding:34px 28px;
+border-left:4px solid var(--y);
+background:var(--ink2);
+border-radius:0 22px 22px 0;
+counter-increment:s;
+}
+
+.step::before {
+content:counter(s);
+font-family:var(--display);
+font-size:4rem;
+color:var(--y);
+display:block;
+}
+
+.step h3 {
+font-size:1.5rem;
+margin-bottom:8px;
+}
+
+.step p {
+color:var(--mute);
+}
+
+/* PLANOS E PREÇOS */
+
+.pricing {
+background:var(--ink2);
+border-block:1px solid var(--line);
+}
+
+.price-card {
+max-width:520px;
+margin:0 auto;
+background:#080808;
+border:1px solid var(--y);
+border-radius:26px;
+padding:38px;
+box-shadow:0 18px 60px -28px rgba(247,255,26,.35);
+}
+
+.plan-tag {
+display:inline-block;
+background:var(--y);
+color:#000;
+border-radius:999px;
+padding:7px 13px;
+font-size:.78rem;
+font-weight:700;
+text-transform:uppercase;
+}
+
+.price {
+font-family:var(--display);
+font-size:clamp(3.2rem,8vw,5rem);
+line-height:1;
+margin:22px 0 6px;
+color:var(--y);
+}
+
+.price small {
+font-family:var(--body);
+font-size:1rem;
+color:var(--mute);
+}
+
+.plan-desc {
+color:var(--mute);
+margin-bottom:24px;
+}
+
+.price-features {
+list-style:none;
+display:grid;
+gap:13px;
+margin:25px 0 30px;
+}
+
+.price-features li::before {
+content:"✓";
+color:var(--y);
+font-weight:900;
+margin-right:10px;
+}
+
+.price-note {
+text-align:center;
+color:var(--mute);
+font-size:.85rem;
+margin-top:18px;
+}
+
+@media(max-width:600px) {
+.price-card {padding:28px 22px}
+}
+
+/* CHAMADA */
+
+.big {
+text-align:center;
+background:var(--y);
+color:#000;
+border-radius:34px;
+padding:70px 24px;
+}
+
+.big h2 {
+font-size:clamp(2.4rem,6vw,4.6rem);
+margin-bottom:14px;
+}
+
+.big p {
+font-size:1.15rem;
+max-width:560px;
+margin:0 auto 30px;
+}
+
+.big .btn {
+background:#000;
+color:var(--y);
+border-color:#000;
+}
+
+/* DÚVIDAS */
+
+details {
+border-bottom:1px solid var(--line);
+padding:22px 0;
+}
+
+summary {
+cursor:pointer;
+font-weight:700;
+font-size:1.1rem;
+list-style:none;
+display:flex;
+justify-content:space-between;
+}
+
+summary::after {
+content:"+";
+color:var(--y);
+font-size:1.6rem;
+}
+
+details[open] summary::after {
+content:"−";
+}
+
+details p {
+color:var(--mute);
+margin-top:12px;
+max-width:680px;
+}
+
+.faq {
+max-width:780px;
+}
+
+/* RODAPÉ */
+
+footer {
+border-top:1px solid var(--line);
+padding:46px 0;
+color:var(--mute);
+}
+
+footer .wrap {
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.wa-fab {
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:60;
+width:60px;
+height:60px;
+border-radius:50%;
+background:var(--y);
+color:#000;
+display:grid;
+place-items:center;
+font-size:1.7rem;
+}
+
+@media(prefers-reduced-motion:reduce) {
+*,*::before,*::after {
+animation:none!important;
+transition:none!important;
+}
+#intro {display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<div class="sweep"></div>
+<div class="logo" id="introLogo"></div>
+<div class="tag">Seu cardápio. Seu pedido. Seu WhatsApp.</div>
+</div>
+
+<nav>
+<div class="wrap">
+
+<a href="#top" class="brand">
+<i></i>MenuZap
+</a>
+
+<div class="links">
+<a href="#recursos">Recursos</a>
+<a href="#negocios">Para quem é</a>
+<a href="#como">Como funciona</a>
+<a href="#precos">Preços</a>
+<a href="#faq">Dúvidas</a>
+</div>
+
+<a href="login.html" class="btn btn-y">
+    Entrar na minha loja
+</a>
+
+</div>
+</nav>
+
+<!-- INÍCIO -->
+
+<header class="hero" id="top">
+<div class="wrap">
+
+<div>
+<h1>
+Seu cardápio<br>
+no celular do cliente.<br>
+<span class="hl">O pedido no seu zap.</span>
+</h1>
+
+<p class="lead">
+Cardápio digital para
+<b>pizzaria, restaurante e lanchonete</b>.
+O cliente escolhe, monta o carrinho
+e envia tudo pronto para seu WhatsApp.
+</p>
+
+<div class="cta-row">
+
+<a class="btn btn-y" href="#precos">
+Quero meu MenuZap
+</a>
+
+<a class="btn btn-o" href="#como">
+Ver como funciona
+</a>
+
+</div>
+
+<div class="trust">
+<span>Sua logo e suas cores</span>
+<span>Mude preços na hora</span>
+<span>Sem papel</span>
+</div>
+</div>
+
+<div class="stage">
+
+<div class="phone">
+<div class="screen">
+
+<div class="s-head">
+<small>CARDÁPIO DIGITAL</small>
+<strong id="shopName">Pizzaria do Zé</strong>
+</div>
+
+<div class="tabs">
+<div class="tab on">Pizzaria</div>
+<div class="tab">Lanche</div>
+<div class="tab">Estética</div>
+</div>
+
+<div class="items" id="items"></div>
+
+<div class="cart">
+<span id="cartTxt">Ver carrinho</span>
+<span id="cartVal">R$ 88,00</span>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</header>
+
+<div class="marq">
+<div id="marq"></div>
+</div>
+
+<!-- RECURSOS -->
+
+<section id="recursos">
+<div class="wrap">
+
+<div class="head">
+<h2>Tudo que seu cardápio precisa <span class="y">pra vender</span></h2>
+<p>Simples para o cliente pedir e simples para você manter atualizado.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="ic">🛒</div>
+<h3>Carrinho completo</h3>
+<p>O cliente escolhe os produtos, ajusta as quantidades e vê o total.</p>
+</div>
+
+<div class="card">
+<div class="ic">💬</div>
+<h3>Pedido no WhatsApp</h3>
+<p>O pedido chega organizado na sua conversa.</p>
+</div>
+
+<div class="card">
+<div class="ic">✏️</div>
+<h3>Painel fácil</h3>
+<p>Cadastre produtos, mude preços e atualize seu cardápio.</p>
+</div>
+
+<div class="card">
+<div class="ic">🎨</div>
+<h3>Sua marca</h3>
+<p>Personalize seu cardápio com sua logo e suas cores.</p>
+</div>
+
+<div class="card">
+<div class="ic">📱</div>
+<h3>Feito para celular</h3>
+<p>Funciona no celular, tablet e computador.</p>
+</div>
+
+<div class="card">
+<div class="ic">🔗</div>
+<h3>Link e QR Code</h3>
+<p>Divulgue no Instagram, nas mesas e no WhatsApp.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- NEGÓCIOS -->
+
+<section class="niches" id="negocios">
+<div class="wrap">
+
+<div class="head">
+<h2>Para o seu <span class="y">tipo de negócio</span></h2>
+<p>O MenuZap se adapta ao que você vende.</p>
+</div>
+
+<div class="ngrid">
+
+<div class="n">
+<span class="e">🍕</span>
+<h3>Pizzaria</h3>
+<p>Sabores, tamanhos e adicionais.</p>
+</div>
+
+<div class="n">
+<span class="e">🍔</span>
+<h3>Lanchonete</h3>
+<p>Hambúrgueres, combos e porções.</p>
+</div>
+
+<div class="n">
+<span class="e">🍽️</span>
+<h3>Restaurante</h3>
+<p>Pratos do dia, marmitas e bebidas.</p>
+</div>
+
+<div class="n">
+<span class="e">🚗</span>
+<h3>Estética automotiva</h3>
+<p>Lavagem, polimento e higienização.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- COMO FUNCIONA -->
+
+<section id="como">
+<div class="wrap">
+
+<div class="head">
+<h2>Do cardápio ao pedido em <span class="y">3 passos</span></h2>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<h3>Cliente abre o link</h3>
+<p>Pelo Instagram, QR Code ou WhatsApp.</p>
+</div>
+
+<div class="step">
+<h3>Monta o carrinho</h3>
+<p>Escolhe os itens e confere o total.</p>
+</div>
+
+<div class="step">
+<h3>Envia no WhatsApp</h3>
+<p>O pedido chega pronto para você.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PLANOS E PREÇOS -->
+
+<section class="pricing" id="precos">
+<div class="wrap">
+
+<div class="head">
+<h2>Escolha seu <span class="y">plano</span></h2>
+<p>Comece hoje a organizar seus pedidos com seu próprio cardápio digital.</p>
+</div>
+
+<div class="price-card">
+
+<span class="plan-tag">Plano mensal</span>
+
+<div class="price">
+R$ 39,90
+<small>/ mês</small>
+</div>
+
+<p class="plan-desc">
+Tudo que você precisa para apresentar seus produtos
+e receber pedidos pelo WhatsApp.
+</p>
+
+<ul class="price-features">
+<li>Seu próprio cardápio digital</li>
+<li>Painel para cadastrar produtos</li>
+<li>Personalização com sua marca e suas cores</li>
+<li>Carrinho para organizar os pedidos</li>
+<li>Pedidos enviados para seu WhatsApp</li>
+<li>Acesso pelo celular, tablet ou computador</li>
+</ul>
+
+<a class="btn btn-y" style="width:100%" href="contratar.html">
+    Quero contratar
+</a>
+
+<p class="price-note">
+Cadastro e pagamento automático em desenvolvimento.
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- CHAMADA FINAL -->
+
+<section style="padding-top:0">
+<div class="wrap">
+
+<div class="big">
+
+<h2>Chega de cardápio em papel</h2>
+
+<p>
+Tenha seu próprio cardápio digital
+e facilite os pedidos dos seus clientes.
+</p>
+
+<a class="btn" href="#precos">
+Começar agora
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- DÚVIDAS -->
+
+<section id="faq" style="padding-top:20px">
+<div class="wrap">
+
+<div class="head">
+<h2>Dúvidas <span class="y">frequentes</span></h2>
+</div>
+
+<div class="faq">
+
+<details>
+<summary>Preciso baixar algum aplicativo?</summary>
+<p>Não. O cliente acessa seu cardápio por um link ou QR Code.</p>
+</details>
+
+<details>
+<summary>Como o pedido chega até mim?</summary>
+<p>Quando o cliente finaliza o carrinho, o pedido é enviado para seu WhatsApp.</p>
+</details>
+
+<details>
+<summary>Posso mudar preços e produtos?</summary>
+<p>Sim. No painel você poderá cadastrar produtos e alterar preços.</p>
+</details>
+
+<details>
+<summary>Posso usar minha logo e minhas cores?</summary>
+<p>Sim. O cardápio poderá ter a identidade visual do seu negócio.</p>
+</details>
+
+<details>
+<summary>Quanto custa o MenuZap?</summary>
+<p>O plano inicial custa R$ 39,90 por mês.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+<div class="wrap">
+
+<a href="#top" class="brand">
+<i></i>MenuZap
+</a>
+
+<span>
+© <span id="yr"></span> MenuZap. Todos os direitos reservados.
+</span>
+
+</div>
+</footer>
+
+<a class="wa-fab" data-wa="Olá! Quero conhecer o MenuZap.">
+💬
+</a>
+
+<script>
+
+// NÚMERO DO WHATSAPP
+var WHATSAPP = "5561986545872";
+
+// LINKS DO WHATSAPP
+document.querySelectorAll('[data-wa]').forEach(function(a) {
+
+a.href = "https://wa.me/" + WHATSAPP +
+"?text=" + encodeURIComponent(a.dataset.wa);
+
+a.target = "_blank";
+a.rel = "noopener";
+
+});
+
+// ANO
+document.getElementById('yr').textContent =
+new Date().getFullYear();
+
+// ABERTURA ANIMADA
+var logo = document.getElementById('introLogo');
+
+"MENUZAP".split('').forEach(function(c,i) {
+
+var s = document.createElement('span');
+
+s.textContent = c;
+
+s.style.animationDelay = (.15+i*.07)+'s';
+
+logo.appendChild(s);
+
+});
+
+setTimeout(function() {
+
+var intro = document.getElementById('intro');
+
+if(intro) intro.remove();
+
+},3200);
+
+// FAIXA ANIMADA
+var words = [
+"Pizzaria",
+"Lanchonete",
+"Restaurante",
+"Estética automotiva",
+"Hamburgueria",
+"Pedido no WhatsApp"
+];
+
+var m = document.getElementById('marq');
+var h = "";
+
+for(var k=0;k<4;k++) {
+
+words.forEach(function(w) {
+
+h += "<span>"+w+"</span>";
+
+});
+
+}
+
+m.innerHTML = h;
+
+// DEMONSTRAÇÃO DO CARDÁPIO
+var data = [
+
+{
+shop:"Pizzaria do Zé",
+tab:0,
+list:[
+["🍕","Calabresa","R$ 42,00"],
+["🍕","Frango c/ catupiry","R$ 46,00"],
+["🥤","Refrigerante 2L","R$ 12,00"]
+],
+n:"2 itens",
+t:"R$ 88,00"
+},
+
+{
+shop:"Burger Central",
+tab:1,
+list:[
+["🍔","X-Burger","R$ 24,00"],
+["🥓","X-Bacon","R$ 29,00"],
+["🍟","Batata frita","R$ 16,00"]
+],
+n:"3 itens",
+t:"R$ 69,00"
+},
+
+{
+shop:"Brilho Auto Estética",
+tab:2,
+list:[
+["🚗","Lavagem completa","R$ 60,00"],
+["✨","Polimento","R$ 250,00"],
+["🧽","Higienização interna","R$ 180,00"]
+],
+n:"1 serviço",
+t:"R$ 60,00"
+}
+
+];
+
+var box = document.getElementById('items');
+
+var tabs = document.querySelectorAll('.tab');
+
+var idx = 0;
+
+function render() {
+
+var d = data[idx];
+
+box.innerHTML = d.list.map(function(i) {
+
+return `
+<div class="it">
+<div class="th">${i[0]}</div>
+<div class="nm">
+${i[1]}
+<em>${i[2]}</em>
+</div>
+<div class="add">+</div>
+</div>
+`;
+
+}).join('');
+
+document.getElementById('shopName').textContent = d.shop;
+
+document.getElementById('cartTxt').textContent =
+'Ver carrinho · '+d.n;
+
+document.getElementById('cartVal').textContent = d.t;
+
+tabs.forEach(function(t,i) {
+
+t.classList.toggle('on',i===d.tab);
+
+});
+
+}
+
+render();
+
+setInterval(function() {
+
+idx = (idx+1)%data.length;
+
+render();
+
+},3200);
+
+</script>
+
+</body>
+</html>

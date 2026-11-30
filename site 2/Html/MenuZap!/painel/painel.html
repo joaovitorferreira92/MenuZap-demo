@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MenuZap - Painel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h1>Menu<span>Zap.</span></h1>
+            <p class="subtitulo">Painel de controle</p>
+
+            <nav>
+                <button data-p="inicio" onclick="abrirPagina('inicio')">◈ Início</button>
+                <button data-p="pedidos" onclick="abrirPagina('pedidos')">◷ Pedidos <b id="badgePedidos" class="badge" hidden>0</b></button>
+                <button data-p="produtos" onclick="abrirPagina('produtos')">▣ Meus produtos</button>
+                <button data-p="categorias" onclick="abrirPagina('categorias')">◫ Categorias</button>
+                <button data-p="faturamento" onclick="abrirPagina('faturamento')">$ Faturamento</button>
+                <button data-p="personalizar" onclick="abrirPagina('personalizar')">⚙ Personalizar</button>
+                <button data-p="meuCardapio" onclick="abrirPagina('meuCardapio')">◉ Meu cardápio</button>
+            </nav>
+
+            <p class="rodape-menu">MenuZap © 2026</p>
+        </aside>
+
+        <div class="area-principal">
+            <header class="topbar">
+                <div>
+                    <h2>Painel de gerenciamento</h2>
+                    <p>Bem-vindo ao seu negócio!</p>
+                </div>
+                <div class="usuario"><span>●</span> Administrador</div>
+            </header>
+
+            <main><section id="conteudo"></section></main>
+        </div>
+    </div>
+
+    <script src="painel.js"></script>
+</body>
+</html>

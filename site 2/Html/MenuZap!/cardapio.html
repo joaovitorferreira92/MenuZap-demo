@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio - MenuZap</title>
+<style>
+:root{--cor:#e6b800;--cor-texto:#111111;--fundo:#111111;--texto:#ffffff;
+--card:color-mix(in srgb,var(--texto) 7%,var(--fundo));
+--borda:color-mix(in srgb,var(--texto) 16%,var(--fundo));
+--mudo:color-mix(in srgb,var(--texto) 62%,var(--fundo));
+--ok:#2ecc71;--erro:#ff5c5c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45;padding-bottom:90px}
+body.travado{overflow:hidden}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+
+/* TOPO DA LOJA */
+.hero{text-align:center;padding:44px 20px 26px;background:linear-gradient(180deg,color-mix(in srgb,var(--cor) 24%,var(--fundo)),var(--fundo))}
+#fotoLoja{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid var(--cor);margin-bottom:14px;display:none;background:var(--card)}
+.hero h1{font-size:30px;font-weight:800;color:var(--cor);line-height:1.15}
+.hero .slogan{color:var(--mudo);margin-top:6px}
+.status{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;border:1px solid;border-radius:99px;padding:3px 14px}
+.status.ok{color:var(--ok)}.status.erro{color:var(--erro)}
+.info{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.info li{font-size:13px;color:var(--mudo);background:var(--card);border:1px solid var(--borda);border-radius:99px;padding:5px 12px}
+
+/* CATEGORIAS */
+.categorias{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--fundo);border-bottom:1px solid var(--borda);scrollbar-width:none}
+.categorias button{flex-shrink:0;background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:99px;padding:8px 16px;font-weight:600}
+.categorias button:hover{background:var(--cor);color:var(--cor-texto);border-color:var(--cor)}
+main{max-width:760px;margin:0 auto;padding:8px 16px}
+section.grupo{scroll-margin-top:64px;padding-top:22px}
+.grupo h2{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:14px}
+.grupo h2 img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.vazio{color:var(--mudo);text-align:center;padding:40px 10px}
+
+/* PRODUTOS */
+.produto{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:12px}
+.produto-info{flex:1;min-width:0}
+.produto h3{font-size:16px;margin-bottom:4px}
+.produto p{color:var(--mudo);font-size:14px;margin-bottom:8px}
+.preco{font-weight:800;color:var(--cor)}
+.produto-foto{position:relative;flex-shrink:0;width:104px;height:104px}
+.produto-foto img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.add{position:absolute;right:-6px;bottom:-6px;width:38px;height:38px;border-radius:50%;background:var(--cor);color:var(--cor-texto);font-size:24px;font-weight:700;line-height:1;border:3px solid var(--card)}
+.sem-foto{align-self:center;width:auto;height:auto}
+.sem-foto .add{position:static;border:0}
+body.fechado .add{opacity:.35}
+
+/* BARRA DO CARRINHO */
+.barra-carrinho{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));display:flex;justify-content:space-between;align-items:center;background:var(--cor);color:var(--cor-texto);border-radius:14px;padding:15px 20px;font-weight:800;font-size:16px;box-shadow:0 8px 28px #0008;z-index:30}
+.barra-carrinho[hidden]{display:none}
+
+/* CARRINHO */
+.fundo-carrinho{position:fixed;inset:0;background:#000b;z-index:1000;opacity:0;visibility:hidden;transition:.3s}
+.fundo-carrinho.aberto{opacity:1;visibility:visible}
+.carrinho-lateral{position:fixed;top:0;right:0;width:440px;max-width:100%;height:100%;background:var(--fundo);border-left:1px solid var(--borda);z-index:1001;padding:20px;overflow-y:auto;transform:translateX(100%);transition:transform .3s ease}
+.carrinho-lateral.aberto{transform:none}
+.topo-carrinho{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.topo-carrinho h2{font-size:20px;color:var(--cor)}
+.botao-fechar{width:38px;height:38px;border-radius:10px;background:var(--card);color:var(--texto);font-size:22px}
+.item-carrinho{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--borda)}
+.item-carrinho small{display:block;color:var(--cor);font-weight:700}
+.qtd{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qtd button{width:30px;height:30px;border-radius:8px;background:var(--card);color:var(--texto);border:1px solid var(--borda);font-weight:700}
+.resumo{margin:16px 0;padding:14px;background:var(--card);border:1px solid var(--borda);border-radius:12px}
+.resumo div{display:flex;justify-content:space-between;padding:3px 0;color:var(--mudo)}
+.resumo .total{color:var(--cor);font-size:20px;font-weight:800;border-top:1px solid var(--borda);margin-top:6px;padding-top:10px}
+.resumo .aviso{color:var(--erro);font-size:13px;display:block}
+.bloco{margin-top:18px}
+.bloco h3{font-size:15px;margin-bottom:10px}
+.bloco label{display:block;font-size:13px;color:var(--mudo);margin:10px 0 5px}
+.bloco label.opcao{display:flex;align-items:center;gap:10px;color:var(--texto);font-size:15px;background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:12px;margin:0 0 8px;cursor:pointer}
+input[type=radio]{accent-color:var(--cor);width:18px;height:18px}
+input[type=text],input[type=tel],input[type=number]{width:100%;background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:10px;padding:12px;font-size:16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nota{margin-top:10px;background:var(--card);border:1px dashed var(--cor);border-radius:10px;padding:12px;font-size:14px;word-break:break-all}
+.nota button{margin-left:8px;background:var(--cor);color:var(--cor-texto);border-radius:6px;padding:4px 10px;font-weight:700}
+.botao-finalizar{width:100%;margin-top:22px;padding:16px;border-radius:12px;background:#25d366;color:#fff;font-size:16px;font-weight:800}
+.botao-finalizar:hover{background:#1ebe5d}
+.aviso-vazio{text-align:center;color:var(--mudo);padding:26px 10px}
+
+.notificacao{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);background:var(--texto);color:var(--fundo);padding:12px 20px;border-radius:10px;font-weight:700;z-index:2000;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.notificacao.mostrar{transform:translate(-50%,0);opacity:1}
+.notificacao.erro{background:var(--erro);color:#fff}
+@media(max-width:600px){.carrinho-lateral{width:100%}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <img id="fotoLoja" src="" alt="Logo da loja">
+    <h1 id="nomeLoja">Meu estabelecimento</h1>
+    <p class="slogan" id="sloganLoja"></p>
+    <span id="statusLoja" class="status ok">Aberto agora</span>
+    <ul id="infoLoja" class="info"></ul>
+</header>
+
+<nav id="navCategorias" class="categorias" hidden></nav>
+
+<main><div id="listaProdutos"><p class="vazio">Nenhum produto cadastrado ainda.</p></div></main>
+
+<button id="barraCarrinho" class="barra-carrinho" onclick="abrirCarrinho()" hidden>
+    <span id="barraQtd">Ver carrinho</span><span id="barraTotal"></span>
+</button>
+
+<div id="fundoCarrinho" class="fundo-carrinho" onclick="fecharCarrinho()"></div>
+
+<aside id="carrinhoLateral" class="carrinho-lateral" aria-label="Meu pedido" aria-hidden="true">
+    <div class="topo-carrinho">
+        <h2>Meu pedido</h2>
+        <button class="botao-fechar" onclick="fecharCarrinho()" aria-label="Fechar carrinho">×</button>
+    </div>
+
+    <div id="itensCarrinho"></div>
+    <div id="resumo" class="resumo"></div>
+
+    <section class="bloco">
+        <h3>Seus dados</h3>
+        <label for="nomeCliente">Nome</label>
+        <input type="text" id="nomeCliente" autocomplete="name" placeholder="Como podemos te chamar?">
+        <label for="telefoneCliente">WhatsApp</label>
+        <input type="tel" id="telefoneCliente" autocomplete="tel" placeholder="(62) 99999-9999">
+    </section>
+
+    <section class="bloco">
+        <h3>Como deseja receber?</h3>
+        <label class="opcao"><input type="radio" name="tipoEntrega" value="Entrega" checked onchange="atualizarRecebimento()"> Entrega em casa</label>
+        <label class="opcao"><input type="radio" name="tipoEntrega" value="Retirada" onchange="atualizarRecebimento()"> Retirar na loja</label>
+        <div id="infoRetirada" class="nota" hidden></div>
+
+        <div id="campoEndereco">
+            <div class="duo">
+                <div><label for="cepCliente">CEP</label><input type="text" id="cepCliente" maxlength="9" inputmode="numeric" placeholder="76330-000"></div>
+                <div><label for="numeroCliente">Número</label><input type="text" id="numeroCliente"></div>
+            </div>
+            <label for="ruaCliente">Rua</label><input type="text" id="ruaCliente">
+            <label for="bairroCliente">Bairro</label><input type="text" id="bairroCliente">
+            <div class="duo">
+                <div><label for="cidadeCliente">Cidade</label><input type="text" id="cidadeCliente"></div>
+                <div><label for="estadoCliente">Estado</label><input type="text" id="estadoCliente" maxlength="2" placeholder="GO"></div>
+            </div>
+            <label for="complementoCliente">Complemento ou referência (opcional)</label>
+            <input type="text" id="complementoCliente" placeholder="Apartamento, ponto de referência...">
+        </div>
+    </section>
+
+    <section class="bloco">
+        <h3>Forma de pagamento</h3>
+        <div id="opcoesPagamento"></div>
+        <div id="extraPagamento"></div>
+    </section>
+
+    <button class="botao-finalizar" onclick="finalizarPedido()">Enviar pedido pelo WhatsApp</button>
+</aside>
+
+<div id="notificacao" class="notificacao"></div>
+
+<script>
+// ======================================
+// DADOS E UTILITÁRIOS
+// ======================================
+const PADRAO = {
+    nome: "", slogan: "", whatsapp: "", cor: "#e6b800", fundo: "#111111", texto: "#ffffff", foto: "",
+    aberto: true, horario: "", endereco: "", tempoEntrega: "", taxaEntrega: 0, pedidoMinimo: 0,
+    pagamentos: { Dinheiro: true, Pix: true, "Cartão": true }, chavePix: ""
+};
+
+let loja = PADRAO, produtos = [], categorias = [], fotosCat = {}, carrinho = [], temporizador;
+
+const $ = id => document.getElementById(id);
+const moeda = v => Number(v || 0).toFixed(2).replace(".", ",");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const corValida = (c, padrao) => /^#[0-9a-f]{6}$/i.test(c || "") ? c : padrao;
+
+function ler(chave, padrao) {
+    try { const d = localStorage.getItem(chave); return d ? JSON.parse(d) : padrao; }
+    catch (e) { return padrao; }
+}
+
+// escolhe texto preto ou branco conforme a cor do botão
+function contraste(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 0.6 ? "#111111" : "#ffffff";
+}
+
+function toast(msg, erro) {
+    const n = $("notificacao");
+    n.textContent = msg;
+    n.className = "notificacao mostrar" + (erro ? " erro" : "");
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => n.classList.remove("mostrar"), 2600);
+}
+
+// ======================================
+// CARREGAR TUDO QUE O PAINEL SALVOU
+// ======================================
+function carregarTudo() {
+    loja = { ...PADRAO, ...ler("personalizacaoLoja", {}) };
+    loja.pagamentos = { ...PADRAO.pagamentos, ...(loja.pagamentos || {}) };
+    produtos = ler("produtosMenuZap", [])
+        .map((p, i) => ({ ...p, id: String(p.id ?? "i" + i) }))
+        .filter(p => p.disponivel !== false);
+    categorias = ler("categoriasMenuZap", []);
+    fotosCat = ler("fotosCategoriasMenuZap", {});
+
+    // mantém o carrinho coerente com preços e produtos atuais
+    carrinho = carrinho.filter(i => produtos.some(p => p.id === i.id));
+    carrinho.forEach(i => { const p = produtos.find(x => x.id === i.id); i.nome = p.nome; i.preco = Number(p.preco); });
+
+    aplicarTema();
+    renderLoja();
+    renderProdutos();
+    renderPagamentos();
+    atualizarRecebimento();
+}
+
+function aplicarTema() {
+    const cor = corValida(loja.cor, "#e6b800");
+    const r = document.documentElement.style;
+    r.setProperty("--cor", cor);
+    r.setProperty("--cor-texto", contraste(cor));
+    r.setProperty("--fundo", corValida(loja.fundo, "#111111"));
+    r.setProperty("--texto", corValida(loja.texto, "#ffffff"));
+    document.title = (loja.nome || "Cardápio") + " - Cardápio";
+    document.body.classList.toggle("fechado", !loja.aberto);
+}
+
+function renderLoja() {
+    $("nomeLoja").textContent = loja.nome || "Meu estabelecimento";
+    $("sloganLoja").textContent = loja.slogan || "";
+    $("sloganLoja").hidden = !loja.slogan;
+    $("fotoLoja").style.display = loja.foto ? "inline-block" : "none";
+    if (loja.foto) $("fotoLoja").src = loja.foto;
+
+    const st = $("statusLoja");
+    st.className = "status " + (loja.aberto ? "ok" : "erro");
+    st.textContent = loja.aberto ? "Aberto agora" : "Fechado no momento";
+
+    const taxa = Number(loja.taxaEntrega) || 0, minimo = Number(loja.pedidoMinimo) || 0;
+    const itens = [
+        loja.horario && "🕒 " + loja.horario,
+        loja.tempoEntrega && "🛵 " + loja.tempoEntrega,
+        "Entrega: " + (taxa ? "R$ " + moeda(taxa) : "grátis"),
+        minimo > 0 && "Mínimo: R$ " + moeda(minimo),
+        loja.endereco && "📍 " + loja.endereco
+    ].filter(Boolean);
+    $("infoLoja").innerHTML = itens.map(i => `<li>${esc(i)}</li>`).join("");
+}
+
+// ======================================
+// PRODUTOS POR CATEGORIA
+// ======================================
+function renderProdutos() {
+    const lista = $("listaProdutos"), nav = $("navCategorias");
+    if (!produtos.length) {
+        lista.innerHTML = `<p class="vazio">Nenhum produto disponível no momento.</p>`;
+        nav.hidden = true;
+        return;
+    }
+    const grupos = [];
+    categorias.forEach(c => { const it = produtos.filter(p => p.categoria === c); if (it.length) grupos.push([c, it]); });
+    const outros = produtos.filter(p => !categorias.includes(p.categoria));
+    if (outros.length) grupos.push([categorias.length ? "Outros" : "Cardápio", outros]);
+
+    nav.hidden = grupos.length < 2;
+    nav.innerHTML = grupos.map(([c], i) => `<button onclick="irPara(${i})">${esc(c)}</button>`).join("");
+
+    lista.innerHTML = grupos.map(([c, itens], i) => `
+        <section class="grupo" id="cat-${i}">
+            <h2>${fotosCat[c] ? `<img src="${esc(fotosCat[c])}" alt="">` : ""}${esc(c)}</h2>
+            ${itens.map(p => `
+                <article class="produto">
+                    <div class="produto-info">
+                        <h3>${esc(p.nome)}</h3>
+                        ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ""}
+                        <span class="preco">R$ ${moeda(p.preco)}</span>
+                    </div>
+                    <div class="produto-foto ${p.imagem ? "" : "sem-foto"}">
+                        ${p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}">` : ""}
+                        <button class="add" onclick="adicionar('${esc(p.id)}')" aria-label="Adicionar ${esc(p.nome)}">+</button>
+                    </div>
+                </article>`).join("")}
+        </section>`).join("");
+
+    renderCarrinho();
+}
+
+function irPara(i) { $("cat-" + i).scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+// ======================================
+// CARRINHO
+// ======================================
+function abrirCarrinho() {
+    $("carrinhoLateral").classList.add("aberto");
+    $("fundoCarrinho").classList.add("aberto");
+    $("carrinhoLateral").setAttribute("aria-hidden", "false");
+    document.body.classList.add("travado");
+}
+function fecharCarrinho() {
+    $("carrinhoLateral").classList.remove("aberto");
+    $("fundoCarrinho").classList.remove("aberto");
+    $("carrinhoLateral").setAttribute("aria-hidden", "true");
+    document.body.classList.remove("travado");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharCarrinho(); });
+
+function adicionar(id) {
+    if (!loja.aberto) return toast("A loja está fechada no momento.", true);
+    const p = produtos.find(x => x.id === id);
+    if (!p) return;
+    const existente = carrinho.find(i => i.id === id);
+    if (existente) existente.quantidade++;
+    else carrinho.push({ id, nome: p.nome, preco: Number(p.preco), quantidade: 1 });
+    renderCarrinho();
+    toast(p.nome + " adicionado");
+}
+
+function alterarQtd(id, delta) {
+    const item = carrinho.find(i => i.id === id);
+    if (!item) return;
+    item.quantidade += delta;
+    if (item.quantidade <= 0) carrinho = carrinho.filter(i => i !== item);
+    renderCarrinho();
+}
+
+const subtotal = () => carrinho.reduce((t, i) => t + i.preco * i.quantidade, 0);
+const tipoRecebimento = () => document.querySelector('input[name="tipoEntrega"]:checked')?.value || "Entrega";
+const taxaAtual = () => tipoRecebimento() === "Entrega" ? Number(loja.taxaEntrega) || 0 : 0;
+
+function renderCarrinho() {
+    const qtd = carrinho.reduce((t, i) => t + i.quantidade, 0);
+    $("itensCarrinho").innerHTML = carrinho.length ? carrinho.map(i => `
+        <div class="item-carrinho">
+            <div><strong>${esc(i.nome)}</strong><small>R$ ${moeda(i.preco * i.quantidade)}</small></div>
+            <div class="qtd">
+                <button onclick="alterarQtd('${esc(i.id)}', -1)" aria-label="Diminuir">−</button>
+                <span>${i.quantidade}</span>
+                <button onclick="alterarQtd('${esc(i.id)}', 1)" aria-label="Aumentar">+</button>
+            </div>
+        </div>`).join("")
+        : `<p class="aviso-vazio">Seu carrinho está vazio.<br>Escolha um produto do cardápio.</p>`;
+
+    const bar = $("barraCarrinho");
+    bar.hidden = qtd === 0;
+    $("barraQtd").textContent = "Ver carrinho (" + qtd + (qtd === 1 ? " item)" : " itens)");
+    $("barraTotal").textContent = "R$ " + moeda(subtotal() + taxaAtual());
+    renderResumo();
+}
+
+function renderResumo() {
+    const sub = subtotal(), taxa = taxaAtual(), minimo = Number(loja.pedidoMinimo) || 0;
+    $("resumo").innerHTML = `
+        <div><span>Subtotal</span><span>R$ ${moeda(sub)}</span></div>
+        <div><span>Taxa de entrega</span><span>${tipoRecebimento() === "Retirada" ? "—" : taxa ? "R$ " + moeda(taxa) : "Grátis"}</span></div>
+        <div class="total"><span>Total</span><span>R$ ${moeda(sub + taxa)}</span></div>
+        ${sub > 0 && sub < minimo ? `<span class="aviso">Pedido mínimo: R$ ${moeda(minimo)}</span>` : ""}`;
+}
+
+// ======================================
+// RECEBIMENTO E PAGAMENTO
+// ======================================
+function atualizarRecebimento() {
+    const entrega = tipoRecebimento() === "Entrega";
+    $("campoEndereco").style.display = entrega ? "block" : "none";
+    const info = $("infoRetirada");
+    info.hidden = entrega || !loja.endereco;
+    info.textContent = loja.endereco ? "Retire em: " + loja.endereco : "";
+    renderCarrinho();
+}
+
+function renderPagamentos() {
+    const atual = document.querySelector('input[name="formaPagamento"]:checked')?.value;
+    let aceitos = Object.keys(loja.pagamentos).filter(k => loja.pagamentos[k]);
+    if (!aceitos.length) aceitos = Object.keys(PADRAO.pagamentos);
+    $("opcoesPagamento").innerHTML = aceitos.map(k => `
+        <label class="opcao"><input type="radio" name="formaPagamento" value="${esc(k)}" ${k === atual ? "checked" : ""} onchange="atualizarPagamento()"> ${esc(k)}</label>`).join("");
+    atualizarPagamento();
+}
+
+function atualizarPagamento() {
+    const p = document.querySelector('input[name="formaPagamento"]:checked')?.value;
+    let h = "";
+    if (p === "Pix" && loja.chavePix) h = `<div class="nota">Chave Pix: <strong>${esc(loja.chavePix)}</strong><button onclick="copiarPix()">Copiar</button></div>`;
+    if (p === "Dinheiro") h = `<label for="trocoCliente">Troco para quanto? (deixe vazio se não precisar)</label><input type="number" id="trocoCliente" min="0" step="0.01" inputmode="decimal" placeholder="Ex: 100">`;
+    $("extraPagamento").innerHTML = h;
+}
+
+async function copiarPix() {
+    try { await navigator.clipboard.writeText(loja.chavePix); toast("Chave Pix copiada."); }
+    catch (e) { toast("Copie a chave manualmente.", true); }
+}
+
+// ======================================
+// FINALIZAR PEDIDO
+// ======================================
+function finalizarPedido() {
+    const aviso = m => toast(m, true);
+    if (!loja.aberto) return aviso("A loja está fechada no momento.");
+    if (!carrinho.length) return aviso("Seu carrinho está vazio.");
+    if (!loja.whatsapp) return aviso("Esta loja ainda não cadastrou o WhatsApp.");
+
+    const sub = subtotal(), taxa = taxaAtual(), total = sub + taxa;
+    const minimo = Number(loja.pedidoMinimo) || 0;
+    if (sub < minimo) return aviso("O pedido mínimo é R$ " + moeda(minimo) + ".");
+
+    const v = id => $(id).value.trim();
+    const nome = v("nomeCliente"), telefone = v("telefoneCliente");
+    if (!nome || telefone.replace(/\D/g, "").length < 10) return aviso("Informe seu nome e WhatsApp com DDD.");
+
+    const entrega = tipoRecebimento() === "Entrega";
+    let endereco = {};
+    if (entrega) {
+        endereco = { cep: v("cepCliente"), rua: v("ruaCliente"), numero: v("numeroCliente"), bairro: v("bairroCliente"),
+                     cidade: v("cidadeCliente"), estado: v("estadoCliente"), referencia: v("complementoCliente") };
+        if (!endereco.rua || !endereco.numero || !endereco.bairro || !endereco.cidade) return aviso("Preencha rua, número, bairro e cidade.");
+    }
+
+    const pagamento = document.querySelector('input[name="formaPagamento"]:checked')?.value;
+    if (!pagamento) return aviso("Escolha a forma de pagamento.");
+
+    let troco = "";
+    if (pagamento === "Dinheiro") {
+        const t = Number(($("trocoCliente")?.value || "").replace(",", "."));
+        if (t && t < total) return aviso("O valor do troco precisa ser maior que o total.");
+        troco = t ? String(t) : "Não precisa";
+    }
+
+    // registra o pedido para o painel (mesmo formato que o painel lê)
+    const pedido = {
+        numero: Date.now(), cliente: nome, telefone,
+        recebimento: entrega ? "entrega" : "retirada", endereco, pagamento, troco,
+        produtos: carrinho.map(i => ({ nome: i.nome, preco: i.preco, quantidade: i.quantidade })),
+        taxaEntrega: taxa, total, status: "Novo pedido", data: new Date().toLocaleString("pt-BR")
+    };
+    try {
+        const lista = ler("pedidosMenuZap", []);
+        lista.push(pedido);
+        localStorage.setItem("pedidosMenuZap", JSON.stringify(lista));
+    } catch (e) { console.error("Pedido não registrado no painel:", e); }
+
+    // mensagem do WhatsApp
+    let msg = `Olá! Meu nome é ${nome}. Gostaria de fazer um pedido:\n\n`;
+    carrinho.forEach(i => { msg += `${i.quantidade}x ${i.nome} - R$ ${moeda(i.preco * i.quantidade)}\n`; });
+    msg += `\nSubtotal: R$ ${moeda(sub)}`;
+    if (entrega) msg += `\nTaxa de entrega: ${taxa ? "R$ " + moeda(taxa) : "Grátis"}`;
+    msg += `\nTotal: R$ ${moeda(total)}`;
+    if (entrega) {
+        msg += `\n\n📍 ENTREGA EM CASA\n${endereco.rua}, ${endereco.numero} - ${endereco.bairro}\n${endereco.cidade}${endereco.estado ? "/" + endereco.estado : ""}`;
+        if (endereco.cep) msg += `\nCEP: ${endereco.cep}`;
+        if (endereco.referencia) msg += `\nRef.: ${endereco.referencia}`;
+    } else {
+        msg += `\n\n🏪 RETIRADA NA LOJA`;
+    }
+    msg += `\n\n💳 Pagamento: ${pagamento}`;
+    if (pagamento === "Dinheiro") msg += troco === "Não precisa" ? " (sem troco)" : ` (troco para R$ ${moeda(troco)})`;
+    msg += `\n📞 Contato: ${telefone}`;
+
+    let fone = String(loja.whatsapp).replace(/\D/g, "");
+    if (!fone.startsWith("55")) fone = "55" + fone;
+    window.open("https://wa.me/" + fone + "?text=" + encodeURIComponent(msg), "_blank");
+
+    carrinho = [];
+    fecharCarrinho();
+    renderCarrinho();
+    toast("Pedido enviado! Aguarde a confirmação no WhatsApp.");
+}
+
+// ======================================
+// INICIAR E ACOMPANHAR O PAINEL
+// ======================================
+// quando o painel salva algo, o cardápio atualiza sozinho
+window.addEventListener("storage", e => {
+    if (["personalizacaoLoja", "produtosMenuZap", "categoriasMenuZap", "fotosCategoriasMenuZap"].includes(e.key)) carregarTudo();
+});
+
+document.addEventListener("DOMContentLoaded", carregarTudo);
+</script>
+</body>
+</html>

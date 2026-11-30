@@ -1,0 +1,97 @@
+
+body {
+    background-color: #111;
+    color: #d9ff00;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+h1 {
+    color: #d9ff00;
+    font-size: 32px;
+    border-bottom: 2px solid #d9ff00;
+    padding-bottom: 15px;
+}
+
+
+p {
+    color: #ccc;
+    font-size: 15px;
+}
+
+
+h2 {
+    color: #d9ff00;
+    font-size: 22px;
+    margin-top: 30px;
+}
+
+label {
+    display: block;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    background-color: #222;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 6px;
+    box-sizing: border-box;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+input:focus {
+    border-color: #d9ff00;
+}
+
+button {
+    background-color: #d9ff00;
+    color: #111;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #b5d900;
+    transform: translateY(-2px);
+}
+
+#listaServicos {
+    list-style: none;
+    padding: 0;
+}
+
+#listaServicos li {
+    background-color: #1c1c1c;
+    border: 1px solid #333;
+    border-left: 4px solid #d9ff00;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 12px;
+    max-width: 600px;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    input {
+        max-width: 100%;
+    }
+}
