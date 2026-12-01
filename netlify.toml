@@ -1,0 +1,6 @@
+# MenuZap is a static HTML/CSS/JS site with no build step or framework.
+# The deployable site lives in "site 2/Html/MenuZap!" (landing page, login,
+# signup, public menu "cardapio" and the "painel" dashboard).
+[build]
+  publish = "site 2/Html/MenuZap!"
+  command = ""
